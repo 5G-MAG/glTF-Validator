@@ -62,6 +62,7 @@ NuGet package [Third-party contribution]: https://www.nuget.org/packages/GltfVal
   - MPEG_audio_spatial
   - MPEG_viewport_recommended
   - MPEG_animation_timing
+  - MPEG_mesh_linking
 - [Full list of detectable issues](ISSUES.md).
 
 ## Usage
@@ -182,6 +183,7 @@ dart test test/ext/MPEG_anchor/mpeg_anchor_test.dart
 dart test test/ext/MPEG_audio_spatial/mpeg_audio_spatial_test.dart
 dart test test/ext/MPEG_viewport_recommended/mpeg_viewport_recommended_test.dart
 dart test test/ext/MPEG_animation_timing/mpeg_animation_timing_test.dart
+dart test test/ext/MPEG_mesh_linking/mpeg_mesh_linking_test.dart
 ```
 
 - `MPEG_texture_video`: dimensions, format defaults, malformed properties, and accessor reference resolution.
@@ -191,6 +193,7 @@ dart test test/ext/MPEG_animation_timing/mpeg_animation_timing_test.dart
 - `MPEG_audio_spatial`: the objects of Tables 13 to 18, source or listener on a node, reverbs at the glTF file level, the lengths of reverbFeed and reverbFeedGain, cluster and HOA sources, accessor references, and malformed input handling.
 - `MPEG_viewport_recommended`: the viewport as the extension object and as the items of a viewports array, the format of the translation, rotation and parameters accessors, accessor references, and malformed input handling.
 - `MPEG_animation_timing`: the accessor reference, its componentType and type, placement on a scene, and malformed input handling.
+- `MPEG_mesh_linking`: the correspondence, pose and weights accessors and their formats, the shadow mesh reference, placement on a mesh, and malformed input handling.
 
 These suites exercise default registration through normal asset parsing. The earlier buffer-circular and timed-accessor suites register their extensions explicitly:
 

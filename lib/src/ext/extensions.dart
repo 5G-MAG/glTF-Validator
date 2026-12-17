@@ -42,6 +42,7 @@ import 'package:gltf/src/ext/MPEG_animation_timing/mpeg_animation_timing.dart';
 import 'package:gltf/src/ext/MPEG_audio_spatial/mpeg_audio_spatial.dart';
 import 'package:gltf/src/ext/MPEG_buffer_circular/mpeg_buffer_circular.dart';
 import 'package:gltf/src/ext/MPEG_media/mpeg_media.dart';
+import 'package:gltf/src/ext/MPEG_mesh_linking/mpeg_mesh_linking.dart';
 import 'package:gltf/src/ext/MPEG_primitive_v3c/mpeg_primitive_v3c.dart';
 import 'package:gltf/src/ext/MPEG_sampler_ycbcr/mpeg_sampler_ycbcr.dart';
 import 'package:gltf/src/ext/MPEG_texture_video/mpeg_texture_video.dart';
@@ -101,6 +102,8 @@ export 'package:gltf/src/ext/MPEG_media/mpeg_media.dart'
         MPEGMediaAlternatives,
         MPEGMediaAlternativesTracks,
         mpegMediaExtension;
+export 'package:gltf/src/ext/MPEG_mesh_linking/mpeg_mesh_linking.dart'
+    show MPEGMeshLinking, mpegMeshLinkingExtension;
 export 'package:gltf/src/ext/MPEG_primitive_v3c/mpeg_primitive_v3c.dart'
     show MPEGPrimitiveV3C, V3C_AD, V3C_AVD, V3C_CAD, mpegPrimitiveV3CExtension;
 export 'package:gltf/src/ext/MPEG_sampler_ycbcr/mpeg_sampler_ycbcr.dart'
@@ -194,5 +197,6 @@ const List<Extension> kDefaultExtensions = <Extension>[
   mpegAnchorExtension,
   mpegAudioSpatialExtension,
   mpegViewportRecommendedExtension,
-  mpegAnimationTimingExtension
+  mpegAnimationTimingExtension,
+  mpegMeshLinkingExtension
 ];
