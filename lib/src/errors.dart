@@ -623,6 +623,13 @@ class SemanticError extends IssueType {
           (args) => 'referenceDistance must not be present when the type of '
               'the source is HOA.');
 
+  static final SemanticError mpegViewportRecommendedSchemaText = SemanticError._(
+      'MPEG_VIEWPORT_RECOMMENDED_SCHEMA_TEXT',
+      (args) => 'Table 19 of the specification defines the extension object as '
+          'one viewport; the JSON schema file of the MPEG repository requires '
+          'a viewports array. Both forms are read.',
+      Severity.Information);
+
   SemanticError._(String type, ErrorFunction message,
       [Severity severity = Severity.Error])
       : super(type, message, severity);
@@ -936,6 +943,13 @@ class LinkError extends IssueType {
       'MPEG_ANCHOR_SCENE_AND_NODE',
       (args) => 'MPEG_anchor must not be present at scene level and at node '
           'level in the same glTF file.');
+
+  static final LinkError mpegAccessorFormat = LinkError._(
+      'MPEG_ACCESSOR_FORMAT',
+      (args) => 'The referenced accessor/${args[0]} must have '
+          '${args[1] == null ? '' : 'componentType ${args[1]} and '}'
+          'type ${args[2]}; it has componentType ${args[3]} and type '
+          '${args[4]}.');
 
   LinkError._(String type, ErrorFunction message,
       [Severity severity = Severity.Error])

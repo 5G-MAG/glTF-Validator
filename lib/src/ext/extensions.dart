@@ -44,6 +44,7 @@ import 'package:gltf/src/ext/MPEG_media/mpeg_media.dart';
 import 'package:gltf/src/ext/MPEG_primitive_v3c/mpeg_primitive_v3c.dart';
 import 'package:gltf/src/ext/MPEG_sampler_ycbcr/mpeg_sampler_ycbcr.dart';
 import 'package:gltf/src/ext/MPEG_texture_video/mpeg_texture_video.dart';
+import 'package:gltf/src/ext/MPEG_viewport_recommended/mpeg_viewport_recommended.dart';
 import 'package:gltf/src/hash.dart';
 import 'package:meta/meta.dart';
 
@@ -111,6 +112,11 @@ export 'package:gltf/src/ext/MPEG_sampler_ycbcr/mpeg_sampler_ycbcr.dart'
         mpegSamplerYCbCrExtension;
 export 'package:gltf/src/ext/MPEG_texture_video/mpeg_texture_video.dart'
     show MPEGTextureVideo, mpegTextureVideoExtension;
+export 'package:gltf/src/ext/MPEG_viewport_recommended/mpeg_viewport_recommended.dart'
+    show
+        MPEGViewportRecommended,
+        MPEGViewportRecommendedViewport,
+        mpegViewportRecommendedExtension;
 
 class Extension {
   const Extension(this.name, this.functions,
@@ -183,5 +189,6 @@ const List<Extension> kDefaultExtensions = <Extension>[
   mpegSamplerYCbCrExtension,
   mpegPrimitiveV3CExtension,
   mpegAnchorExtension,
-  mpegAudioSpatialExtension
+  mpegAudioSpatialExtension,
+  mpegViewportRecommendedExtension
 ];

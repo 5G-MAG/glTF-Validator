@@ -54,3 +54,43 @@ int getInteger(Map<String, Object> map, String name, Context context,
   }
   return null;
 }
+
+const Map<int, String> _componentTypeNames = <int, String>{
+  5120: 'BYTE',
+  5121: 'UNSIGNED_BYTE',
+  5122: 'SHORT',
+  5123: 'UNSIGNED_SHORT',
+  5125: 'UNSIGNED_INT',
+  5126: 'FLOAT'
+};
+
+/// Resolves the accessor [index] that the property [name] of the current
+/// object refers to, marks it as used and checks its format. A format that is
+/// null is not checked. Returns null when the accessor does not exist.
+Accessor getAccessorOfFormat(Gltf gltf, Context context, int index,
+    {String name, int componentType, String type}) {
+  if (index == -1) {
+    return null;
+  }
+  final accessor = gltf.accessors[index];
+  if (accessor == null) {
+    if (context.validate) {
+      context.addIssue(LinkError.unresolvedReference,
+          name: name, args: [index]);
+    }
+    return null;
+  }
+  accessor.markAsUsed();
+  if (context.validate &&
+      ((componentType != null && accessor.componentType != componentType) ||
+          (type != null && accessor.type != type))) {
+    context.addIssue(LinkError.mpegAccessorFormat, name: name, args: [
+      index,
+      componentType == null ? null : _componentTypeNames[componentType],
+      type,
+      _componentTypeNames[accessor.componentType] ?? accessor.componentType,
+      accessor.type
+    ]);
+  }
+  return accessor;
+}

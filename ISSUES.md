@@ -71,6 +71,7 @@
 |MPEG_MEDIA_AUTOPLAY_GROUP_WITHOUT_AUTOPLAY|autoplayGroup is only allowed when autoplay is true.|Error|
 |MPEG_MEDIA_EMPTY_TIME_RANGE|endTimeOffset `%2` is not after startTimeOffset `%1`: the range is empty.|Warning|
 |MPEG_MEDIA_START_TIME_WITH_AUTOPLAY|startTime is not expected when autoplay is true.|Warning|
+|MPEG_VIEWPORT_RECOMMENDED_SCHEMA_TEXT|Table 19 of the specification defines the extension object as one viewport; the JSON schema file of the MPEG repository requires a viewports array. Both forms are read.|Information|
 |MULTIPLE_EXTENSIONS|This extension may be incompatible with other extensions for the object.|Warning|
 |NODE_EMPTY|Empty node encountered.|Information|
 |NODE_MATRIX_DEFAULT|Do not specify default transform matrix.|Information|
@@ -127,6 +128,7 @@
 |MESH_PRIMITIVE_POSITION_ACCESSOR_WITHOUT_BOUNDS|accessor.min and accessor.max must be defined for POSITION attribute accessor.|Error|
 |MESH_PRIMITIVE_TOO_FEW_TEXCOORDS|Material is incompatible with mesh primitive: Texture binding '`%1`' needs 'TEXCOORD_`%2`' attribute.|Error|
 |MESH_PRIMITIVE_UNEQUAL_ACCESSOR_COUNT|All accessors of the same primitive must have the same count.|Error|
+|MPEG_ACCESSOR_FORMAT|The referenced accessor/`%1` must have componentType `%2` and type `%3`, or only the type when no componentType is stated; it has componentType `%4` and type `%5`.|Error|
 |MPEG_ACCESSOR_TIMED_BUFFER_NOT_CIRCULAR|accessor/`%1` has MPEG_accessor_timed but its buffer has no MPEG_buffer_circular extension.|Error|
 |MPEG_ACCESSOR_TIMED_BUFFER_REFERENCE_MISSMATCH|The MPEG_accessor_timed extension bufferView doesn't point tothe same buffer as accessor/`%1` bufferView.|Error|
 |MPEG_ACCESSOR_TIMED_MISSING_BUFFERVIEW|bufferView must be defined on MPEG_accessor_timed if notdefined on the base accessor.|Error|
