@@ -38,6 +38,7 @@ import 'package:gltf/src/ext/KHR_node_visibility/khr_node_visibility.dart';
 import 'package:gltf/src/ext/KHR_texture_transform/khr_texture_transform.dart';
 import 'package:gltf/src/ext/MPEG_accessor_timed/mpeg_accessor_timed.dart';
 import 'package:gltf/src/ext/MPEG_anchor/mpeg_anchor.dart';
+import 'package:gltf/src/ext/MPEG_audio_spatial/mpeg_audio_spatial.dart';
 import 'package:gltf/src/ext/MPEG_buffer_circular/mpeg_buffer_circular.dart';
 import 'package:gltf/src/ext/MPEG_media/mpeg_media.dart';
 import 'package:gltf/src/ext/MPEG_primitive_v3c/mpeg_primitive_v3c.dart';
@@ -77,6 +78,16 @@ export 'package:gltf/src/ext/MPEG_anchor/mpeg_anchor.dart'
         MPEGAnchorSceneReference,
         MPEGAnchorNodeReference,
         mpegAnchorExtension;
+export 'package:gltf/src/ext/MPEG_audio_spatial/mpeg_audio_spatial.dart'
+    show
+        MPEGAudioSpatial,
+        MPEGAudioSpatialLevel,
+        MPEGAudioSpatialSource,
+        MPEGAudioSpatialClusterProperties,
+        MPEGAudioSpatialListener,
+        MPEGAudioSpatialReverb,
+        MPEGAudioSpatialReverbProperty,
+        mpegAudioSpatialExtension;
 export 'package:gltf/src/ext/MPEG_buffer_circular/mpeg_buffer_circular.dart'
     show MPEGBufferCircular, mpegBufferCircularExtension;
 export 'package:gltf/src/ext/MPEG_media/mpeg_media.dart'
@@ -171,5 +182,6 @@ const List<Extension> kDefaultExtensions = <Extension>[
   mpegTextureVideoExtension,
   mpegSamplerYCbCrExtension,
   mpegPrimitiveV3CExtension,
-  mpegAnchorExtension
+  mpegAnchorExtension,
+  mpegAudioSpatialExtension
 ];

@@ -63,6 +63,11 @@
 |MPEG_ACCESSOR_TIMED_IMMUTABLE_REQUIRED|Without a bufferView the immutable flag should be present and true; an absent flag is read as true.|Warning|
 |MPEG_ANCHOR_COORDINATE_SPELLING|The specification and the README of the MPEG repository name this property coordinates; the JSON schema of the repository names it coordinate. Both are read.|Information|
 |MPEG_ANCHOR_TRACKABLE_MISSING_PROPERTY|A trackable of type `%1` must have the property `%2`.|Error|
+|MPEG_AUDIO_SPATIAL_CLUSTER_WITHOUT_PROPERTIES|clusterProperties must be defined when isCluster is true.|Error|
+|MPEG_AUDIO_SPATIAL_FILE_WITHOUT_REVERBS|At the glTF file level, the reverbs property must be present.|Error|
+|MPEG_AUDIO_SPATIAL_HOA_REFERENCE_DISTANCE|referenceDistance must not be present when the type of the source is HOA.|Error|
+|MPEG_AUDIO_SPATIAL_NODE_WITHOUT_SOURCE_OR_LISTENER|On a node, either sources or listener must be present.|Error|
+|MPEG_AUDIO_SPATIAL_REVERB_FEED_GAIN_LENGTH|reverbFeedGain has `%1` elements and reverbFeed has `%2`: the arrays must have the same number of elements.|Error|
 |MPEG_MEDIA_AUTOPLAY_GROUP_WITHOUT_AUTOPLAY|autoplayGroup is only allowed when autoplay is true.|Error|
 |MPEG_MEDIA_EMPTY_TIME_RANGE|endTimeOffset `%2` is not after startTimeOffset `%1`: the range is empty.|Warning|
 |MPEG_MEDIA_START_TIME_WITH_AUTOPLAY|startTime is not expected when autoplay is true.|Warning|

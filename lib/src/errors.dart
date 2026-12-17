@@ -593,6 +593,36 @@ class SemanticError extends IssueType {
           'it coordinate. Both are read.',
       Severity.Information);
 
+  static final SemanticError mpegAudioSpatialNodeWithoutSourceOrListener =
+      SemanticError._(
+          'MPEG_AUDIO_SPATIAL_NODE_WITHOUT_SOURCE_OR_LISTENER',
+          (args) => 'On a node, either sources or listener must be present.');
+
+  static final SemanticError mpegAudioSpatialFileWithoutReverbs =
+      SemanticError._(
+          'MPEG_AUDIO_SPATIAL_FILE_WITHOUT_REVERBS',
+          (args) => 'At the glTF file level, the reverbs property must be '
+              'present.');
+
+  static final SemanticError mpegAudioSpatialReverbFeedGainLength =
+      SemanticError._(
+          'MPEG_AUDIO_SPATIAL_REVERB_FEED_GAIN_LENGTH',
+          (args) => 'reverbFeedGain has ${args[0]} elements and reverbFeed '
+              'has ${args[1]}: the arrays must have the same number of '
+              'elements.');
+
+  static final SemanticError mpegAudioSpatialClusterWithoutProperties =
+      SemanticError._(
+          'MPEG_AUDIO_SPATIAL_CLUSTER_WITHOUT_PROPERTIES',
+          (args) => 'clusterProperties must be defined when isCluster is '
+              'true.');
+
+  static final SemanticError mpegAudioSpatialHoaReferenceDistance =
+      SemanticError._(
+          'MPEG_AUDIO_SPATIAL_HOA_REFERENCE_DISTANCE',
+          (args) => 'referenceDistance must not be present when the type of '
+              'the source is HOA.');
+
   SemanticError._(String type, ErrorFunction message,
       [Severity severity = Severity.Error])
       : super(type, message, severity);

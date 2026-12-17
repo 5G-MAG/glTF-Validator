@@ -33,3 +33,24 @@ List<int> getIndexList(Map<String, Object> map, String name, Context context) {
   }
   return null;
 }
+
+/// Reads an integer that need not be an index: any integer is accepted.
+/// Returns null when the value is absent or not an integer.
+int getInteger(Map<String, Object> map, String name, Context context,
+    {bool req = false}) {
+  final value = map[name];
+  final Object v =
+      value is double && value.floorToDouble() == value ? value.toInt() : value;
+  if (v is int) {
+    return v;
+  }
+  if (value == null && !map.containsKey(name)) {
+    if (req) {
+      context.addIssue(SchemaError.undefinedProperty, args: [name]);
+    }
+  } else {
+    context.addIssue(SchemaError.typeMismatch,
+        name: name, args: [value, 'integer']);
+  }
+  return null;
+}
