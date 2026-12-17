@@ -38,6 +38,7 @@ import 'package:gltf/src/ext/KHR_node_visibility/khr_node_visibility.dart';
 import 'package:gltf/src/ext/KHR_texture_transform/khr_texture_transform.dart';
 import 'package:gltf/src/ext/MPEG_accessor_timed/mpeg_accessor_timed.dart';
 import 'package:gltf/src/ext/MPEG_anchor/mpeg_anchor.dart';
+import 'package:gltf/src/ext/MPEG_animation_timing/mpeg_animation_timing.dart';
 import 'package:gltf/src/ext/MPEG_audio_spatial/mpeg_audio_spatial.dart';
 import 'package:gltf/src/ext/MPEG_buffer_circular/mpeg_buffer_circular.dart';
 import 'package:gltf/src/ext/MPEG_media/mpeg_media.dart';
@@ -79,6 +80,8 @@ export 'package:gltf/src/ext/MPEG_anchor/mpeg_anchor.dart'
         MPEGAnchorSceneReference,
         MPEGAnchorNodeReference,
         mpegAnchorExtension;
+export 'package:gltf/src/ext/MPEG_animation_timing/mpeg_animation_timing.dart'
+    show MPEGAnimationTiming, mpegAnimationTimingExtension;
 export 'package:gltf/src/ext/MPEG_audio_spatial/mpeg_audio_spatial.dart'
     show
         MPEGAudioSpatial,
@@ -190,5 +193,6 @@ const List<Extension> kDefaultExtensions = <Extension>[
   mpegPrimitiveV3CExtension,
   mpegAnchorExtension,
   mpegAudioSpatialExtension,
-  mpegViewportRecommendedExtension
+  mpegViewportRecommendedExtension,
+  mpegAnimationTimingExtension
 ];
