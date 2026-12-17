@@ -58,6 +58,7 @@ NuGet package [Third-party contribution]: https://www.nuget.org/packages/GltfVal
   - MPEG_texture_video
   - MPEG_primitive_V3C
   - MPEG_sampler_YCbCr
+  - MPEG_anchor
 - [Full list of detectable issues](ISSUES.md).
 
 ## Usage
@@ -174,11 +175,13 @@ Run the new extension tests from the repository root:
 dart test test/ext/MPEG_texture_video/mpeg_texture_video_test.dart
 dart test test/ext/MPEG_sampler_ycbcr/mpeg_sampler_ycbcr_test.dart
 dart test test/ext/MPEG_primitive_v3c/mpeg_primitive_v3c_test.dart
+dart test test/ext/MPEG_anchor/mpeg_anchor_test.dart
 ```
 
 - `MPEG_texture_video`: dimensions, format defaults, malformed properties, and accessor reference resolution.
 - `MPEG_sampler_YCbCr`: enum ranges, four-component swizzles, repeated swizzles, and malformed input handling.
 - `MPEG_primitive_V3C`: nested atlas and attribute objects, required properties, and accessor/texture references with JSON error paths.
+- `MPEG_anchor`: the trackables and anchors at the glTF file level, the properties each trackable type requires, the range of a geolocation, the references from scenes and nodes, scene level against node level, and malformed input handling.
 
 These suites exercise default registration through normal asset parsing. The earlier buffer-circular and timed-accessor suites register their extensions explicitly:
 

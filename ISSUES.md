@@ -61,6 +61,8 @@
 |MESH_PRIMITIVE_NO_POSITION|No POSITION attribute found.|Warning|
 |MESH_PRIMITIVE_TANGENT_WITHOUT_NORMAL|TANGENT attribute without NORMAL found.|Warning|
 |MPEG_ACCESSOR_TIMED_IMMUTABLE_REQUIRED|Without a bufferView the immutable flag should be present and true; an absent flag is read as true.|Warning|
+|MPEG_ANCHOR_COORDINATE_SPELLING|The specification and the README of the MPEG repository name this property coordinates; the JSON schema of the repository names it coordinate. Both are read.|Information|
+|MPEG_ANCHOR_TRACKABLE_MISSING_PROPERTY|A trackable of type `%1` must have the property `%2`.|Error|
 |MPEG_MEDIA_AUTOPLAY_GROUP_WITHOUT_AUTOPLAY|autoplayGroup is only allowed when autoplay is true.|Error|
 |MPEG_MEDIA_EMPTY_TIME_RANGE|endTimeOffset `%2` is not after startTimeOffset `%1`: the range is empty.|Warning|
 |MPEG_MEDIA_START_TIME_WITH_AUTOPLAY|startTime is not expected when autoplay is true.|Warning|
@@ -124,6 +126,7 @@
 |MPEG_ACCESSOR_TIMED_BUFFER_REFERENCE_MISSMATCH|The MPEG_accessor_timed extension bufferView doesn't point tothe same buffer as accessor/`%1` bufferView.|Error|
 |MPEG_ACCESSOR_TIMED_MISSING_BUFFERVIEW|bufferView must be defined on MPEG_accessor_timed if notdefined on the base accessor.|Error|
 |MPEG_ACCESSOR_TIMED_MIXED_HEADERS|accessor/`%1` and accessor/`%2` share a buffer, only one of them has a timed accessor information header.|Error|
+|MPEG_ANCHOR_SCENE_AND_NODE|MPEG_anchor must not be present at scene level and at node level in the same glTF file.|Error|
 |MPEG_BUFFER_CIRCULAR_TOO_SMALL|byteLength `%1` holds `%2` frames of `%3` bytes (the extent of the buffer views), count is `%4`.|Warning|
 |MPEG_BUFFER_CIRCULAR_TRACK_NOT_IN_ALTERNATIVE|Track `%1` is not a track of alternative `%2` of the media.|Error|
 |MPEG_BUFFER_CIRCULAR_WITH_URI|A buffer with MPEG_buffer_circular must not have a uri.|Error|

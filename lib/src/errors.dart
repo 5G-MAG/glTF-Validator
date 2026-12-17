@@ -581,6 +581,18 @@ class SemanticError extends IssueType {
           'and true; an absent flag is read as true.',
       Severity.Warning);
 
+  static final SemanticError mpegAnchorTrackableMissingProperty = SemanticError._(
+      'MPEG_ANCHOR_TRACKABLE_MISSING_PROPERTY',
+      (args) => 'A trackable of type ${args[0]} must have the property '
+          '${_q(args[1])}.');
+
+  static final SemanticError mpegAnchorCoordinateSpelling = SemanticError._(
+      'MPEG_ANCHOR_COORDINATE_SPELLING',
+      (args) => 'The specification and the README of the MPEG repository name '
+          'this property coordinates; the JSON schema of the repository names '
+          'it coordinate. Both are read.',
+      Severity.Information);
+
   SemanticError._(String type, ErrorFunction message,
       [Severity severity = Severity.Error])
       : super(type, message, severity);
@@ -889,6 +901,11 @@ class LinkError extends IssueType {
       'MPEG_ACCESSOR_TIMED_MIXED_HEADERS',
       (args) => 'accessor/${args[0]} and accessor/${args[1]} share a buffer, '
           'only one of them has a timed accessor information header.');
+
+  static final LinkError mpegAnchorSceneAndNode = LinkError._(
+      'MPEG_ANCHOR_SCENE_AND_NODE',
+      (args) => 'MPEG_anchor must not be present at scene level and at node '
+          'level in the same glTF file.');
 
   LinkError._(String type, ErrorFunction message,
       [Severity severity = Severity.Error])

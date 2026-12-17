@@ -37,6 +37,7 @@ import 'package:gltf/src/ext/KHR_mesh_quantization/khr_mesh_quantization.dart';
 import 'package:gltf/src/ext/KHR_node_visibility/khr_node_visibility.dart';
 import 'package:gltf/src/ext/KHR_texture_transform/khr_texture_transform.dart';
 import 'package:gltf/src/ext/MPEG_accessor_timed/mpeg_accessor_timed.dart';
+import 'package:gltf/src/ext/MPEG_anchor/mpeg_anchor.dart';
 import 'package:gltf/src/ext/MPEG_buffer_circular/mpeg_buffer_circular.dart';
 import 'package:gltf/src/ext/MPEG_media/mpeg_media.dart';
 import 'package:gltf/src/ext/MPEG_primitive_v3c/mpeg_primitive_v3c.dart';
@@ -67,6 +68,15 @@ export 'package:gltf/src/ext/KHR_node_visibility/khr_node_visibility.dart';
 export 'package:gltf/src/ext/KHR_texture_transform/khr_texture_transform.dart';
 export 'package:gltf/src/ext/MPEG_accessor_timed/mpeg_accessor_timed.dart'
     show MPEGAccessorTimed, mpegTimedAccessorExtension;
+export 'package:gltf/src/ext/MPEG_anchor/mpeg_anchor.dart'
+    show
+        MPEGAnchor,
+        MPEGAnchorTrackable,
+        MPEGAnchorAnchor,
+        MPEGAnchorReference,
+        MPEGAnchorSceneReference,
+        MPEGAnchorNodeReference,
+        mpegAnchorExtension;
 export 'package:gltf/src/ext/MPEG_buffer_circular/mpeg_buffer_circular.dart'
     show MPEGBufferCircular, mpegBufferCircularExtension;
 export 'package:gltf/src/ext/MPEG_media/mpeg_media.dart'
@@ -160,5 +170,6 @@ const List<Extension> kDefaultExtensions = <Extension>[
   mpegTimedAccessorExtension,
   mpegTextureVideoExtension,
   mpegSamplerYCbCrExtension,
-  mpegPrimitiveV3CExtension
+  mpegPrimitiveV3CExtension,
+  mpegAnchorExtension
 ];
