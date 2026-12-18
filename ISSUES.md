@@ -75,6 +75,7 @@
 |MPEG_MEDIA_AUTOPLAY_GROUP_WITHOUT_AUTOPLAY|autoplayGroup is only allowed when autoplay is true.|Error|
 |MPEG_MEDIA_EMPTY_TIME_RANGE|endTimeOffset `%2` is not after startTimeOffset `%1`: the range is empty.|Warning|
 |MPEG_MEDIA_START_TIME_WITH_AUTOPLAY|startTime is not expected when autoplay is true.|Warning|
+|MPEG_NODE_AVATAR_TYPE_NOT_URI|The type `%1` is not a URI: it must be the URN that identifies the avatar representation scheme.|Error|
 |MPEG_UNKNOWN_EXTENSION|`%1` is not an extension that Table 2 of ISO/IEC 23090-14 lists. Similar names: `%2`.|Warning|
 |MPEG_VIEWPORT_RECOMMENDED_SCHEMA_TEXT|Table 19 of the specification defines the extension object as one viewport; the JSON schema file of the MPEG repository requires a viewports array. Both forms are read.|Information|
 |MULTIPLE_EXTENSIONS|This extension may be incompatible with other extensions for the object.|Warning|

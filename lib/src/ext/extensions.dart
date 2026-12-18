@@ -45,6 +45,7 @@ import 'package:gltf/src/ext/MPEG_interactivity/mpeg_interactivity.dart';
 import 'package:gltf/src/ext/MPEG_lights/mpeg_lights.dart';
 import 'package:gltf/src/ext/MPEG_media/mpeg_media.dart';
 import 'package:gltf/src/ext/MPEG_mesh_linking/mpeg_mesh_linking.dart';
+import 'package:gltf/src/ext/MPEG_node_avatar/mpeg_node_avatar.dart';
 import 'package:gltf/src/ext/MPEG_primitive_v3c/mpeg_primitive_v3c.dart';
 import 'package:gltf/src/ext/MPEG_sampler_ycbcr/mpeg_sampler_ycbcr.dart';
 import 'package:gltf/src/ext/MPEG_scene_dynamic/mpeg_scene_dynamic.dart';
@@ -127,6 +128,8 @@ export 'package:gltf/src/ext/MPEG_media/mpeg_media.dart'
         mpegMediaExtension;
 export 'package:gltf/src/ext/MPEG_mesh_linking/mpeg_mesh_linking.dart'
     show MPEGMeshLinking, mpegMeshLinkingExtension;
+export 'package:gltf/src/ext/MPEG_node_avatar/mpeg_node_avatar.dart'
+    show MPEGNodeAvatar, MPEGNodeAvatarMapping, mpegNodeAvatarExtension;
 export 'package:gltf/src/ext/MPEG_primitive_v3c/mpeg_primitive_v3c.dart'
     show MPEGPrimitiveV3C, V3C_AD, V3C_AVD, V3C_CAD, mpegPrimitiveV3CExtension;
 export 'package:gltf/src/ext/MPEG_sampler_ycbcr/mpeg_sampler_ycbcr.dart'
@@ -228,5 +231,6 @@ const List<Extension> kDefaultExtensions = <Extension>[
   mpegNodeInteractivityExtension,
   mpegSceneDynamicExtension,
   mpegLightsTextureBasedExtension,
-  mpegLightsPunctualExtension
+  mpegLightsPunctualExtension,
+  mpegNodeAvatarExtension
 ];

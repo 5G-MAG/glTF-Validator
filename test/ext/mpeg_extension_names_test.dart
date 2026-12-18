@@ -20,29 +20,30 @@ List<String> _issues(List<Object> extensionsUsed) {
 }
 
 void main() {
+  // The names of Table 2 of ISO/IEC 23090-14:2024(E), as the table lists them.
+  const table2 = <String>[
+    'MPEG_media',
+    'MPEG_accessor_timed',
+    'MPEG_buffer_circular',
+    'MPEG_scene_dynamic',
+    'MPEG_texture_video',
+    'MPEG_mesh_linking',
+    'MPEG_audio_spatial',
+    'MPEG_viewport_recommended',
+    'MPEG_animation_timing',
+    'MPEG_anchor',
+    'MPEG_scene_interactivity',
+    'MPEG_node_interactivity',
+    'MPEG_node_avatar',
+    'MPEG_lights_texture_based',
+    'MPEG_lights_punctual',
+    'MPEG_primitive_V3C',
+    'MPEG_sampler_YCbCr',
+    'MPEG_haptic',
+    'MPEG_haptic_material'
+  ];
+
   group('getMpegExtensionHints', () {
-    // The names of Table 2 of ISO/IEC 23090-14:2024(E), as the table lists them.
-    const table2 = <String>[
-      'MPEG_media',
-      'MPEG_accessor_timed',
-      'MPEG_buffer_circular',
-      'MPEG_scene_dynamic',
-      'MPEG_texture_video',
-      'MPEG_mesh_linking',
-      'MPEG_audio_spatial',
-      'MPEG_viewport_recommended',
-      'MPEG_animation_timing',
-      'MPEG_anchor',
-      'MPEG_scene_interactivity',
-      'MPEG_node_interactivity',
-      'MPEG_node_avatar',
-      'MPEG_lights_texture_based',
-      'MPEG_lights_punctual',
-      'MPEG_primitive_V3C',
-      'MPEG_sampler_YCbCr',
-      'MPEG_haptic',
-      'MPEG_haptic_material'
-    ];
 
     test('the names of the list are those of Table 2', () {
       expect(MPEG_EXTENSION_NAMES, table2);
@@ -98,12 +99,15 @@ void main() {
       expect(warning.message, isNot(contains('Similar')));
     });
 
-    test('a name that Table 2 lists, supported or not, has no warning', () {
-      expect(_issues(<Object>['MPEG_haptic', 'MPEG_node_avatar']), [
-        'UNSUPPORTED_EXTENSION /extensionsUsed/0',
-        'UNSUPPORTED_EXTENSION /extensionsUsed/1',
-      ]);
-      expect(_issues(<Object>['MPEG_anchor']), isEmpty);
+    test('a name that Table 2 lists has no warning', () {
+      for (final name in table2) {
+        final context = Context();
+        Gltf.fromMap(_asset(<Object>[name]), context);
+        expect(
+            context.issues.map((i) => i.type.code),
+            isNot(contains('MPEG_UNKNOWN_EXTENSION')),
+            reason: name);
+      }
     });
 
     test('other prefixes have no warning', () {

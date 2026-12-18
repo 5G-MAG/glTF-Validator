@@ -658,6 +658,11 @@ class SemanticError extends IssueType {
       'MPEG_LIGHTS_TEXTURE_BASED_SIX_IMAGES',
       (args) => 'With six specular images the projection must be CUBEMAP.');
 
+  static final SemanticError mpegNodeAvatarTypeNotUri = SemanticError._(
+      'MPEG_NODE_AVATAR_TYPE_NOT_URI',
+      (args) => 'The type ${_q(args[0])} is not a URI: it must be the URN '
+          'that identifies the avatar representation scheme.');
+
   SemanticError._(String type, ErrorFunction message,
       [Severity severity = Severity.Error])
       : super(type, message, severity);

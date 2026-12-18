@@ -68,6 +68,7 @@ NuGet package [Third-party contribution]: https://www.nuget.org/packages/GltfVal
   - MPEG_scene_dynamic
   - MPEG_lights_texture_based
   - MPEG_lights_punctual
+  - MPEG_node_avatar
 - [Full list of detectable issues](ISSUES.md).
 
 ## Usage
@@ -192,6 +193,7 @@ dart test test/ext/MPEG_mesh_linking/mpeg_mesh_linking_test.dart
 dart test test/ext/MPEG_interactivity/mpeg_interactivity_test.dart
 dart test test/ext/MPEG_scene_dynamic/mpeg_scene_dynamic_test.dart
 dart test test/ext/MPEG_lights/mpeg_lights_test.dart
+dart test test/ext/MPEG_node_avatar/mpeg_node_avatar_test.dart
 ```
 
 - `MPEG_texture_video`: dimensions, format defaults, malformed properties, and accessor reference resolution.
@@ -205,6 +207,7 @@ dart test test/ext/MPEG_lights/mpeg_lights_test.dart
 - `MPEG_scene_interactivity` and `MPEG_node_interactivity`: triggers, actions and behaviors, the properties each type must have, the references of behaviors, triggers and actions to triggers, actions, nodes, meshes, materials and media, OpenXR path name strings, one trigger of each type per node, and malformed input handling.
 - `MPEG_scene_dynamic`: the media reference against MPEG_media, the track, placement on a scene, and malformed input handling.
 - `MPEG_lights_texture_based` and `MPEG_lights_punctual`: the image-based lights of the glTF file and the references of a scene, one or six specular images with the cubemap projection, the light of KHR_lights_punctual, the accessor and texture references, and malformed input handling.
+- `MPEG_node_avatar`: the type as a URI, the mappings of avatar paths to nodes, the node references, placement on a node, and malformed input handling.
 - `extensionsUsed`: a name that starts with `MPEG_` and is not in Table 2 of ISO/IEC 23090-14 is a warning with the names of the table that resemble it (`test/ext/mpeg_extension_names_test.dart`).
 
 These suites exercise default registration through normal asset parsing. The earlier buffer-circular and timed-accessor suites register their extensions explicitly:
