@@ -7,9 +7,20 @@ import 'package:gltf/src/base/gltf_property.dart';
 /// extensions define such an array: an empty array and a repeated value are
 /// accepted (the core readers reject both). An element that is not a
 /// non-negative integer is reported and read as -1.
-List<int> getIndexList(Map<String, Object> map, String name, Context context) {
+///
+/// With [nonEmpty] an empty array is reported (the schema states minItems 1),
+/// with [req] an absent one.
+List<int> getIndexList(Map<String, Object> map, String name, Context context,
+    {bool req = false, bool nonEmpty = false}) {
   final value = map[name];
+  if (value == null && !map.containsKey(name) && req) {
+    context.addIssue(SchemaError.undefinedProperty, args: [name]);
+    return null;
+  }
   if (value is List<Object>) {
+    if (nonEmpty && value.isEmpty) {
+      context.addIssue(SchemaError.emptyEntity, name: name);
+    }
     final result = <int>[];
     context.path.add(name);
     for (var i = 0; i < value.length; i++) {
@@ -93,4 +104,77 @@ Accessor getAccessorOfFormat(Gltf gltf, Context context, int index,
     ]);
   }
   return accessor;
+}
+
+/// Reads an array of strings; an empty array is reported with [nonEmpty].
+List<String> getStringArray(Map<String, Object> map, String name, Context context,
+    {bool nonEmpty = false}) {
+  final value = map[name];
+  if (value is List<Object>) {
+    if (nonEmpty && value.isEmpty) {
+      context.addIssue(SchemaError.emptyEntity, name: name);
+    }
+    final result = <String>[];
+    for (final element in value) {
+      if (element is String) {
+        result.add(element);
+      } else {
+        context.addIssue(SchemaError.arrayTypeMismatch,
+            name: name, args: [element, 'string']);
+      }
+    }
+    return result;
+  }
+  if (value != null || map.containsKey(name)) {
+    context.addIssue(SchemaError.typeMismatch,
+        name: name, args: [value, 'array']);
+  }
+  return null;
+}
+
+/// Reads an array of objects with [fromMap], each with the index in the path.
+/// An array that is absent is reported with [req]; an empty one always.
+SafeList<T> getObjectList<T>(Map<String, Object> map, String name,
+    Context context, FromMapFunction<T> fromMap,
+    {bool req = false}) {
+  if (!req && !map.containsKey(name)) {
+    return SafeList<T>.empty(name);
+  }
+  final maps = getMapList(map, name, context);
+  if (maps == null) {
+    return SafeList<T>.empty(name);
+  }
+  final list = SafeList<T>(maps.length, name);
+  context.path.add(name);
+  for (var i = 0; i < maps.length; i++) {
+    context.path.add(i.toString());
+    list[i] = fromMap(maps[i], context);
+    context.path.removeLast();
+  }
+  context.path.removeLast();
+  return list;
+}
+
+/// Resolves the node indices [indices], the elements of the array [name] of
+/// the current object, and marks the nodes as used.
+void resolveNodes(Gltf gltf, Context context, List<int> indices, String name) {
+  if (indices == null) {
+    return;
+  }
+  context.path.add(name);
+  for (var i = 0; i < indices.length; i++) {
+    if (indices[i] == -1) {
+      continue;
+    }
+    final node = gltf.nodes[indices[i]];
+    if (node == null) {
+      if (context.validate) {
+        context.addIssue(LinkError.unresolvedReference,
+            index: i, args: [indices[i]]);
+      }
+    } else {
+      node.markAsUsed();
+    }
+  }
+  context.path.removeLast();
 }

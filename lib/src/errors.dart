@@ -630,6 +630,23 @@ class SemanticError extends IssueType {
           'a viewports array. Both forms are read.',
       Severity.Information);
 
+  static final SemanticError mpegInteractivityMissingProperty = SemanticError._(
+      'MPEG_INTERACTIVITY_MISSING_PROPERTY',
+      (args) => 'A ${args[0]} of type ${args[1]} must have the property '
+          '${_q(args[2])}.');
+
+  static final SemanticError mpegInteractivityUserInputPath = SemanticError._(
+      'MPEG_INTERACTIVITY_USER_INPUT_PATH',
+      (args) => '${_q(args[0])} is not an OpenXR path name string: lower case '
+          'a-z, 0-9, - _ . and /, one leading /, no trailing /, no two '
+          'adjacent / and no segment of periods only.');
+
+  static final SemanticError mpegInteractivityDuplicateTriggerType =
+      SemanticError._(
+          'MPEG_INTERACTIVITY_DUPLICATE_TRIGGER_TYPE',
+          (args) => 'The node already has a trigger of type ${args[0]}: only '
+              'distinct types are allowed.');
+
   SemanticError._(String type, ErrorFunction message,
       [Severity severity = Severity.Error])
       : super(type, message, severity);
