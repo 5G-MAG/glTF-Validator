@@ -177,6 +177,12 @@ To generate [ISSUES.md](ISSUES.md), follow these steps after installation:
 1. Run `dart run grinder issues`.
 2. `ISSUES.md` file will be written to the repo root.
 
+## MPEG Extensions: Baseline
+
+The MPEG checks follow ISO/IEC 23090-14:2024(E), second edition (April 2024). The members and the "shall" sentences that the checks rest on read the same in the text of the 2025 edition of the second edition. Where the JSON schemas of [MPEGGroup/Scene-Description](https://github.com/MPEGGroup/Scene-Description) (commit 5e39101) are newer than the PDF, they govern the members of an extension; the commit that added each extension says which source it follows.
+
+Not covered: ISO/IEC 23090-14:2025/FDAM 1 (draft of 2026-05-01). It changes some of these extensions: a `recommendedSpatialComputingConfig` object for `MPEG_anchor`, physics and multi-user objects for the interactivity extensions, and a `lights` array in `MPEG_lights_punctual`. Content that follows the amendment gets warnings or errors for the new members.
+
 ## MPEG Extension Tests
 
 The MPEG extensions are registered by default for the CLI and library. Their classes and registration descriptors are exported through `package:gltf/gltf.dart`; internal property-name constants remain in their extension libraries.
