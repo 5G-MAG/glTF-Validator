@@ -46,6 +46,7 @@ import 'package:gltf/src/ext/MPEG_media/mpeg_media.dart';
 import 'package:gltf/src/ext/MPEG_mesh_linking/mpeg_mesh_linking.dart';
 import 'package:gltf/src/ext/MPEG_primitive_v3c/mpeg_primitive_v3c.dart';
 import 'package:gltf/src/ext/MPEG_sampler_ycbcr/mpeg_sampler_ycbcr.dart';
+import 'package:gltf/src/ext/MPEG_scene_dynamic/mpeg_scene_dynamic.dart';
 import 'package:gltf/src/ext/MPEG_texture_video/mpeg_texture_video.dart';
 import 'package:gltf/src/ext/MPEG_viewport_recommended/mpeg_viewport_recommended.dart';
 import 'package:gltf/src/hash.dart';
@@ -129,6 +130,8 @@ export 'package:gltf/src/ext/MPEG_sampler_ycbcr/mpeg_sampler_ycbcr.dart'
         ComponentSwizzle,
         Filter,
         mpegSamplerYCbCrExtension;
+export 'package:gltf/src/ext/MPEG_scene_dynamic/mpeg_scene_dynamic.dart'
+    show MPEGSceneDynamic, mpegSceneDynamicExtension;
 export 'package:gltf/src/ext/MPEG_texture_video/mpeg_texture_video.dart'
     show MPEGTextureVideo, mpegTextureVideoExtension;
 export 'package:gltf/src/ext/MPEG_viewport_recommended/mpeg_viewport_recommended.dart'
@@ -213,5 +216,6 @@ const List<Extension> kDefaultExtensions = <Extension>[
   mpegAnimationTimingExtension,
   mpegMeshLinkingExtension,
   mpegSceneInteractivityExtension,
-  mpegNodeInteractivityExtension
+  mpegNodeInteractivityExtension,
+  mpegSceneDynamicExtension
 ];

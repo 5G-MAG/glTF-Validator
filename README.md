@@ -65,6 +65,7 @@ NuGet package [Third-party contribution]: https://www.nuget.org/packages/GltfVal
   - MPEG_mesh_linking
   - MPEG_scene_interactivity
   - MPEG_node_interactivity
+  - MPEG_scene_dynamic
 - [Full list of detectable issues](ISSUES.md).
 
 ## Usage
@@ -187,6 +188,7 @@ dart test test/ext/MPEG_viewport_recommended/mpeg_viewport_recommended_test.dart
 dart test test/ext/MPEG_animation_timing/mpeg_animation_timing_test.dart
 dart test test/ext/MPEG_mesh_linking/mpeg_mesh_linking_test.dart
 dart test test/ext/MPEG_interactivity/mpeg_interactivity_test.dart
+dart test test/ext/MPEG_scene_dynamic/mpeg_scene_dynamic_test.dart
 ```
 
 - `MPEG_texture_video`: dimensions, format defaults, malformed properties, and accessor reference resolution.
@@ -198,6 +200,7 @@ dart test test/ext/MPEG_interactivity/mpeg_interactivity_test.dart
 - `MPEG_animation_timing`: the accessor reference, its componentType and type, placement on a scene, and malformed input handling.
 - `MPEG_mesh_linking`: the correspondence, pose and weights accessors and their formats, the shadow mesh reference, placement on a mesh, and malformed input handling.
 - `MPEG_scene_interactivity` and `MPEG_node_interactivity`: triggers, actions and behaviors, the properties each type must have, the references of behaviors, triggers and actions to triggers, actions, nodes, meshes, materials and media, OpenXR path name strings, one trigger of each type per node, and malformed input handling.
+- `MPEG_scene_dynamic`: the media reference against MPEG_media, the track, placement on a scene, and malformed input handling.
 
 These suites exercise default registration through normal asset parsing. The earlier buffer-circular and timed-accessor suites register their extensions explicitly:
 
