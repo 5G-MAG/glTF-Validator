@@ -41,6 +41,7 @@ import 'package:gltf/src/ext/MPEG_anchor/mpeg_anchor.dart';
 import 'package:gltf/src/ext/MPEG_animation_timing/mpeg_animation_timing.dart';
 import 'package:gltf/src/ext/MPEG_audio_spatial/mpeg_audio_spatial.dart';
 import 'package:gltf/src/ext/MPEG_buffer_circular/mpeg_buffer_circular.dart';
+import 'package:gltf/src/ext/MPEG_haptic/mpeg_haptic.dart';
 import 'package:gltf/src/ext/MPEG_interactivity/mpeg_interactivity.dart';
 import 'package:gltf/src/ext/MPEG_lights/mpeg_lights.dart';
 import 'package:gltf/src/ext/MPEG_media/mpeg_media.dart';
@@ -99,6 +100,16 @@ export 'package:gltf/src/ext/MPEG_audio_spatial/mpeg_audio_spatial.dart'
         mpegAudioSpatialExtension;
 export 'package:gltf/src/ext/MPEG_buffer_circular/mpeg_buffer_circular.dart'
     show MPEGBufferCircular, mpegBufferCircularExtension;
+export 'package:gltf/src/ext/MPEG_haptic/mpeg_haptic.dart'
+    show
+        MPEGHaptic,
+        MPEGHapticObject,
+        MPEGHapticMaterial,
+        MPEGHapticMaterialItem,
+        MPEGHapticTexture,
+        MPEGHapticMaterialMesh,
+        mpegHapticExtension,
+        mpegHapticMaterialExtension;
 export 'package:gltf/src/ext/MPEG_interactivity/mpeg_interactivity.dart'
     show
         MPEGSceneInteractivity,
@@ -232,5 +243,7 @@ const List<Extension> kDefaultExtensions = <Extension>[
   mpegSceneDynamicExtension,
   mpegLightsTextureBasedExtension,
   mpegLightsPunctualExtension,
-  mpegNodeAvatarExtension
+  mpegNodeAvatarExtension,
+  mpegHapticExtension,
+  mpegHapticMaterialExtension
 ];
