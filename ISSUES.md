@@ -71,6 +71,7 @@
 |MPEG_INTERACTIVITY_DUPLICATE_TRIGGER_TYPE|The node already has a trigger of type `%1`: only distinct types are allowed.|Error|
 |MPEG_INTERACTIVITY_MISSING_PROPERTY|A `%1` of type `%2` must have the property `%3`.|Error|
 |MPEG_INTERACTIVITY_USER_INPUT_PATH|`%1` is not an OpenXR path name string: lower case a-z, 0-9, - _ . and /, one leading /, no trailing /, no two adjacent / and no segment of periods only.|Error|
+|MPEG_LIGHTS_TEXTURE_BASED_SIX_IMAGES|With six specular images the projection must be CUBEMAP.|Error|
 |MPEG_MEDIA_AUTOPLAY_GROUP_WITHOUT_AUTOPLAY|autoplayGroup is only allowed when autoplay is true.|Error|
 |MPEG_MEDIA_EMPTY_TIME_RANGE|endTimeOffset `%2` is not after startTimeOffset `%1`: the range is empty.|Warning|
 |MPEG_MEDIA_START_TIME_WITH_AUTOPLAY|startTime is not expected when autoplay is true.|Warning|

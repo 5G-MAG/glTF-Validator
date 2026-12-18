@@ -42,6 +42,7 @@ import 'package:gltf/src/ext/MPEG_animation_timing/mpeg_animation_timing.dart';
 import 'package:gltf/src/ext/MPEG_audio_spatial/mpeg_audio_spatial.dart';
 import 'package:gltf/src/ext/MPEG_buffer_circular/mpeg_buffer_circular.dart';
 import 'package:gltf/src/ext/MPEG_interactivity/mpeg_interactivity.dart';
+import 'package:gltf/src/ext/MPEG_lights/mpeg_lights.dart';
 import 'package:gltf/src/ext/MPEG_media/mpeg_media.dart';
 import 'package:gltf/src/ext/MPEG_mesh_linking/mpeg_mesh_linking.dart';
 import 'package:gltf/src/ext/MPEG_primitive_v3c/mpeg_primitive_v3c.dart';
@@ -109,6 +110,14 @@ export 'package:gltf/src/ext/MPEG_interactivity/mpeg_interactivity.dart'
         isOpenXrPathName,
         mpegSceneInteractivityExtension,
         mpegNodeInteractivityExtension;
+export 'package:gltf/src/ext/MPEG_lights/mpeg_lights.dart'
+    show
+        MPEGLightsTextureBased,
+        MPEGLightsTextureBasedLight,
+        MPEGLightsTextureBasedScene,
+        MPEGLightsPunctual,
+        mpegLightsTextureBasedExtension,
+        mpegLightsPunctualExtension;
 export 'package:gltf/src/ext/MPEG_media/mpeg_media.dart'
     show
         MPEGMediaObject,
@@ -217,5 +226,7 @@ const List<Extension> kDefaultExtensions = <Extension>[
   mpegMeshLinkingExtension,
   mpegSceneInteractivityExtension,
   mpegNodeInteractivityExtension,
-  mpegSceneDynamicExtension
+  mpegSceneDynamicExtension,
+  mpegLightsTextureBasedExtension,
+  mpegLightsPunctualExtension
 ];

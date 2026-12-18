@@ -654,6 +654,10 @@ class SemanticError extends IssueType {
           '${args[1] == '' ? '' : ' Similar names: ${args[1]}.'}',
       Severity.Warning);
 
+  static final SemanticError mpegLightsTextureBasedSixImages = SemanticError._(
+      'MPEG_LIGHTS_TEXTURE_BASED_SIX_IMAGES',
+      (args) => 'With six specular images the projection must be CUBEMAP.');
+
   SemanticError._(String type, ErrorFunction message,
       [Severity severity = Severity.Error])
       : super(type, message, severity);
