@@ -20,6 +20,7 @@ import 'dart:collection';
 
 import 'package:gltf/src/base/gltf_property.dart';
 import 'package:gltf/src/ext/extensions.dart';
+import 'package:gltf/src/ext/mpeg_extension_names.dart';
 import 'package:gltf/src/gl.dart' as gl;
 
 class ValidationOptions {
@@ -185,6 +186,12 @@ class Context {
       if (extension == null) {
         addIssue(LinkError.unsupportedExtension,
             name: '/$EXTENSIONS_USED/$i', args: [extensionName]);
+        final hints = getMpegExtensionHints(extensionName);
+        if (validate && hints != null) {
+          addIssue(SemanticError.mpegUnknownExtension,
+              name: '/$EXTENSIONS_USED/$i',
+              args: [extensionName, hints.join(', ')]);
+        }
         continue;
       }
 

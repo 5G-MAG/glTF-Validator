@@ -647,6 +647,13 @@ class SemanticError extends IssueType {
           (args) => 'The node already has a trigger of type ${args[0]}: only '
               'distinct types are allowed.');
 
+  static final SemanticError mpegUnknownExtension = SemanticError._(
+      'MPEG_UNKNOWN_EXTENSION',
+      (args) => '${_q(args[0])} is not an extension that Table 2 of ISO/IEC '
+          '23090-14 lists.'
+          '${args[1] == '' ? '' : ' Similar names: ${args[1]}.'}',
+      Severity.Warning);
+
   SemanticError._(String type, ErrorFunction message,
       [Severity severity = Severity.Error])
       : super(type, message, severity);
